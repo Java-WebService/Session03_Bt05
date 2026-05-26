@@ -1,0 +1,505 @@
+{
+	"info": {
+		"_postman_id": "4ba3952c-eaf9-4006-8c79-ab8b775d4bde",
+		"name": "Library Management API Mock Server",
+		"description": "Postman Collection for Session03 Homework 05 - Library Management API Mock Server",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Get All Books",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{mock_url}}/books",
+					"host": [
+						"{{mock_url}}"
+					],
+					"path": [
+						"books"
+					]
+				},
+				"description": "Lấy danh sách tất cả sách trong thư viện"
+			},
+			"response": [
+				{
+					"name": "Success - List of Books",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mock_url}}/books",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Đắc Nhân Tâm\",\n    \"author\": \"Dale Carnegie\",\n    \"year\": 1936,\n    \"available\": true\n  },\n  {\n    \"id\": 2,\n    \"title\": \"Nhà Giả Kim\",\n    \"author\": \"Paulo Coelho\",\n    \"year\": 1988,\n    \"available\": true\n  },\n  {\n    \"id\": 3,\n    \"title\": \"Số Đỏ\",\n    \"author\": \"Vũ Trọng Phụng\",\n    \"year\": 1936,\n    \"available\": false\n  },\n  {\n    \"id\": 4,\n    \"title\": \"Mắt Biếc\",\n    \"author\": \"Nguyễn Nhật Ánh\",\n    \"year\": 1990,\n    \"available\": true\n  },\n  {\n    \"id\": 5,\n    \"title\": \"Dế Mèn Phiêu Lưu Ký\",\n    \"author\": \"Tô Hoài\",\n    \"year\": 1941,\n    \"available\": false\n  }\n]"
+				}
+			]
+		},
+		{
+			"name": "Get Book By ID",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{mock_url}}/books/1",
+					"host": [
+						"{{mock_url}}"
+					],
+					"path": [
+						"books",
+						"1"
+					]
+				},
+				"description": "Lấy thông tin chi tiết của một cuốn sách bằng ID"
+			},
+			"response": [
+				{
+					"name": "Success - Book Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mock_url}}/books/1",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books",
+								"1"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"id\": 1,\n  \"title\": \"Đắc Nhân Tâm\",\n  \"author\": \"Dale Carnegie\",\n  \"year\": 1936,\n  \"available\": true\n}"
+				},
+				{
+					"name": "Error - Book Not Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mock_url}}/books/999",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"error\": \"Not Found\",\n  \"message\": \"Book with ID 999 does not exist.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Add New Book",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Clean Code\",\n  \"author\": \"Robert C. Martin\",\n  \"year\": 2008,\n  \"available\": true\n}"
+				},
+				"url": {
+					"raw": "{{mock_url}}/books",
+					"host": [
+						"{{mock_url}}"
+					],
+					"path": [
+						"books"
+					]
+				},
+				"description": "Thêm một cuốn sách mới vào thư viện"
+			},
+			"response": [
+				{
+					"name": "Success - Book Created",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Clean Code\",\n  \"author\": \"Robert C. Martin\",\n  \"year\": 2008,\n  \"available\": true\n}"
+						},
+						"url": {
+							"raw": "{{mock_url}}/books",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books"
+							]
+						}
+					},
+					"status": "Created",
+					"code": 201,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"id\": 6,\n  \"title\": \"Clean Code\",\n  \"author\": \"Robert C. Martin\",\n  \"year\": 2008,\n  \"available\": true\n}"
+				},
+				{
+					"name": "Error - Bad Request (Missing Title)",
+					"originalRequest": {
+						"method": "POST",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"author\": \"Robert C. Martin\",\n  \"year\": 2008,\n  \"available\": true\n}"
+						},
+						"url": {
+							"raw": "{{mock_url}}/books",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books"
+							]
+						}
+					},
+					"status": "Bad Request",
+					"code": 400,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"error\": \"Bad Request\",\n  \"message\": \"Title is required.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Book",
+			"request": {
+				"method": "PUT",
+				"header": [
+					{
+						"key": "Content-Type",
+						"value": "application/json"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\n  \"title\": \"Nhà Giả Kim (Tái Bản)\",\n  \"author\": \"Paulo Coelho\",\n  \"year\": 2020,\n  \"available\": false\n}"
+				},
+				"url": {
+					"raw": "{{mock_url}}/books/2",
+					"host": [
+						"{{mock_url}}"
+					],
+					"path": [
+						"books",
+						"2"
+					]
+				},
+				"description": "Cập nhật toàn bộ thông tin của sách theo ID"
+			},
+			"response": [
+				{
+					"name": "Success - Book Updated",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Nhà Giả Kim (Tái Bản)\",\n  \"author\": \"Paulo Coelho\",\n  \"year\": 2020,\n  \"available\": false\n}"
+						},
+						"url": {
+							"raw": "{{mock_url}}/books/2",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books",
+								"2"
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"id\": 2,\n  \"title\": \"Nhà Giả Kim (Tái Bản)\",\n  \"author\": \"Paulo Coelho\",\n  \"year\": 2020,\n  \"available\": false\n}"
+				},
+				{
+					"name": "Error - Book Not Found",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [
+							{
+								"key": "Content-Type",
+								"value": "application/json"
+							}
+						],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n  \"title\": \"Nhà Giả Kim (Tái Bản)\",\n  \"author\": \"Paulo Coelho\",\n  \"year\": 2020,\n  \"available\": false\n}"
+						},
+						"url": {
+							"raw": "{{mock_url}}/books/999",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"error\": \"Not Found\",\n  \"message\": \"Book with ID 999 does not exist.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Delete Book",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"url": {
+					"raw": "{{mock_url}}/books/3",
+					"host": [
+						"{{mock_url}}"
+					],
+					"path": [
+						"books",
+						"3"
+					]
+				},
+				"description": "Xóa một cuốn sách khỏi thư viện bằng ID"
+			},
+			"response": [
+				{
+					"name": "Success - Book Deleted",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{mock_url}}/books/3",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books",
+								"3"
+							]
+						}
+					},
+					"status": "No Content",
+					"code": 204,
+					"_postman_previewlanguage": "plain",
+					"header": [],
+					"cookie": [],
+					"body": ""
+				},
+				{
+					"name": "Error - Book Not Found",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"url": {
+							"raw": "{{mock_url}}/books/999",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books",
+								"999"
+							]
+						}
+					},
+					"status": "Not Found",
+					"code": 404,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "{\n  \"error\": \"Not Found\",\n  \"message\": \"Book with ID 999 does not exist.\"\n}"
+				}
+			]
+		},
+		{
+			"name": "Find Books By Author",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{mock_url}}/books?author=Dale Carnegie",
+					"host": [
+						"{{mock_url}}"
+					],
+					"path": [
+						"books"
+					],
+					"query": [
+						{
+							"key": "author",
+							"value": "Dale Carnegie",
+							"description": "Tên tác giả cần tìm kiếm"
+						}
+					]
+				},
+				"description": "Tìm kiếm sách theo tên tác giả"
+			},
+			"response": [
+				{
+					"name": "Success - Books Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mock_url}}/books?author=Dale Carnegie",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "author",
+									"value": "Dale Carnegie"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "[\n  {\n    \"id\": 1,\n    \"title\": \"Đắc Nhân Tâm\",\n    \"author\": \"Dale Carnegie\",\n    \"year\": 1936,\n    \"available\": true\n  }\n]"
+				},
+				{
+					"name": "Success - No Books Found",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{mock_url}}/books?author=UnknownAuthor",
+							"host": [
+								"{{mock_url}}"
+							],
+							"path": [
+								"books"
+							],
+							"query": [
+								{
+									"key": "author",
+									"value": "UnknownAuthor"
+								}
+							]
+						}
+					},
+					"status": "OK",
+					"code": 200,
+					"_postman_previewlanguage": "json",
+					"header": [
+						{
+							"key": "Content-Type",
+							"value": "application/json"
+						}
+					],
+					"cookie": [],
+					"body": "[]"
+				}
+			]
+		}
+	],
+	"variable": [
+		{
+			"key": "mock_url",
+			"value": "https://YOUR-POSTMAN-MOCK-SERVER-URL.mock.pstmn.io",
+			"type": "string"
+		}
+	]
+}
